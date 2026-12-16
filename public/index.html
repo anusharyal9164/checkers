@@ -1,0 +1,85 @@
+<!-- Anush Aryal- Checkers Game -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <h1>Checkers</h1>
+
+    <!-- Join screen: shown until the server accepts your name and password -->
+    <form class="card join" id="join" autocomplete="off">
+      <p class="intro">Enter your name and the password to join. The first person to join plays red, the second plays black, and everyone else watches.</p>
+      <label class="lbl" for="name">Your name</label>
+      <input class="inp" id="name" maxlength="16" required>
+      <label class="lbl" for="password">Password</label>
+      <input class="inp" id="password" type="password" required>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn main" type="submit" id="joinBtn">Join game</button>
+    </form>
+
+    <!-- Game screen -->
+    <div class="game hide" id="game">
+      <!-- Board -->
+      <div class="frame">
+        <div class="board" id="board" role="grid" aria-label="Checkers board"></div>
+        <div class="over" id="over">
+          <div>
+            <b id="overT">Red wins</b>
+            <p id="overS"></p>
+            <button class="btn main" id="again" style="padding:0 22px">New game</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Side panel -->
+      <div class="side">
+        <div class="card status">
+          <span class="chip r" id="chip"></span>
+          <div>
+            <div id="msg">Your move</div>
+            <div id="sub"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="lbl">Players</p>
+          <ul class="people" id="players"></ul>
+          <p class="lbl" style="margin-top:12px">Spectators</p>
+          <ul class="people" id="watchers"></ul>
+        </div>
+
+        <div class="card tally">
+          <div class="row"><span>Red captured</span><span class="tray" id="trayB"></span></div>
+          <div class="row"><span>Black captured</span><span class="tray" id="trayR"></span></div>
+        </div>
+
+        <div class="card btns">
+          <button class="btn" id="newBtn">New game</button>
+          <button class="btn" id="leave">Leave</button>
+        </div>
+
+        <details class="card">
+          <summary>Rules</summary>
+          <ul>
+            <li>Pieces move one square diagonally forward onto dark squares.</li>
+            <li>If you can capture, you must. Jump over an enemy piece into the empty square behind it.</li>
+            <li>Keep jumping while you can; a multi-jump is one turn.</li>
+            <li>Reach the far row to be crowned a king. Kings move and jump backwards too. Being crowned ends your turn.</li>
+            <li>You win when your opponent has no pieces or no legal move. 40 moves each with no capture or ordinary piece moved is a draw.</li>
+            <li>If a player leaves, the spectator who has waited longest takes their place.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
